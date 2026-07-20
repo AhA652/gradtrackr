@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradTrackr - Discover Your Career Path</title>
+    <link rel="stylesheet" href="css/indexReg.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo-area">
+                <div class="logo-icon small-logo"></div>
+                <span class="logo-text">GradTrackr</span>
+            </div>
+            <a href="index.html" class="back-home">← Back to Home</a>
+        </div>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-container">
+            <div class="main-logo-box">
+                <div class="inner-icon-shape"></div>
+            </div>
+            
+            <h1 class="brand-title">GradTrackr</h1>
+            <p class="brand-subtitle">Discover Your Career Path</p>
+
+            <div class="button-group" id="roleSelector">
+                <button class="btn active" data-url="reg_student.php">
+                    <span class="emoji">👨‍🎓</span> I'm a Student
+                </button>
+                <button class="btn" data-url="reg_institusi.php">
+                    <span class="emoji">🏫</span> I'm an Institution
+                </button>
+                <button class="btn" data-url="reg_employer.php">
+                    <span class="emoji">💼</span> I'm an Employer
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const buttons = document.querySelectorAll('#roleSelector .btn');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 1. Remove active class from all buttons
+                buttons.forEach(btn => btn.classList.remove('active'));
+                
+                // 2. Add active class to the clicked button
+                button.classList.add('active');
+
+                // 3. Extract the destination URL from the clicked button
+                const targetUrl = button.getAttribute('data-url');
+
+                // 4. Introduce a tiny delay (200ms) so the user visually sees the white active selection state change before redirection
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

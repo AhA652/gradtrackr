@@ -1,0 +1,23 @@
+/* ==========================================================================
+   9. Employer Registration Grid Specific Rules
+   ========================================================================== */
+.checkbox-3-col {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.checkbox-4-col {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Fallback handling for smaller screen layouts */
+@media (max-width: 768px) {
+    .checkbox-3-col, .checkbox-4-col {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .checkbox-3-col, .checkbox-4-col {
+        grid-template-columns: 1fr;
+    }
+}

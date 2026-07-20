@@ -1,0 +1,206 @@
+        :root {
+            --bg-slate: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #64748b;
+            --border-ui: #e2e8f0;
+            --primary-teal: #02a9cb;
+            --primary-teal-light: #e0f7fa;
+            --accent-purple: #a21caf;
+            --badge-green: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-slate);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden; /* Lock viewport scrolling to let sidebar & main content scroll independently */
+        }
+
+        /* FULL HEIGHT VERTICAL SIDENAV */
+        .sidenav-panel {
+            width: 280px;
+            background-color: #ffffff;
+            border-right: 1px solid var(--border-ui);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            flex-shrink: 0;
+        }
+
+        /* Branding Segment inside Sidenav */
+        .sidenav-brand {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-ui);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-teal);
+            border-radius: 6px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        /* Micro Profile Card inside Sidenav */
+        .sidenav-user-card {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--border-ui);
+            background-color: #fafafa;
+        }
+
+        .user-avatar-bubble {
+            width: 42px;
+            height: 42px;
+            background-color: var(--primary-teal);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-meta-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .user-meta-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        .user-meta-role {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Sidenav Scrollable Links Area */
+        .sidenav-menu-tree {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .sidenav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 1rem;
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .sidenav-link:hover {
+            background-color: var(--bg-slate);
+            color: var(--text-main);
+        }
+
+        .sidenav-link.active {
+            background-color: var(--primary-teal-light);
+            color: #006064;
+            font-weight: 600;
+        }
+
+        .sidenav-footer {
+            padding: 1rem 0.75rem;
+            border-top: 1px solid var(--border-ui);
+        }
+
+        .logout-link {
+            color: #ef4444;
+        }
+        .logout-link:hover {
+            background-color: #fef2f2;
+            color: #b91c1c;
+        }
+
+        /* RIGHT HAND WORKSPACE WORKAREA */
+        .workspace-frame {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow-y: auto;
+            background-color: var(--bg-slate);
+        }
+
+        .workspace-content {
+            padding: 2.5rem;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Standardized Fallback Card UI Elements */
+        .ui-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-ui);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+            margin-top: 1.5rem;
+        }
+
+        .text-2xl { font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+        .text-slate-500 { color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        
+        /* Grid definitions for profile data */
+        .profile-data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        .data-field-box {
+            background: var(--bg-slate);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #f1f5f9;
+        }
+        .field-label { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; }
+        .field-value { font-size: 0.95rem; font-weight: 500; color: var(--text-main); margin-top: 0.25rem; }
+
+        /* Responsive Breakpoint Layer handles downscaled configurations */
+        @media(max-width: 992px) {
+            body { flex-direction: column; overflow: auto; }
+            .sidenav-panel { width: 100%; height: auto; }
+            .sidenav-menu-tree { flex-direction: row; overflow-x: auto; padding: 0.75rem; }
+            .sidenav-link { white-space: nowrap; }
+            .sidenav-user-card, .sidenav-brand { display: none; }
+            .workspace-frame { height: auto; overflow: visible; }
+            .workspace-content { padding: 1.5rem; }
+        }
